@@ -387,7 +387,7 @@
 
 ### **Example:**
 
-```te
+```ts
 matrix.login().then(() => { 
     matrix.BuriedPoint.onGameStart(); 
 });
