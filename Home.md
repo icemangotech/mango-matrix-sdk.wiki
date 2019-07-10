@@ -1,4 +1,4 @@
-## mango-matrix接入文档 v1.1.1
+## mango-matrix接入文档 v1.2.0
 
 ### 1. 初始化
 
@@ -350,6 +350,18 @@
 
     ``` ts
     onAdVideoClose(scene: string, isEnd: boolean): void;
+    ```
+
+* 插屏广告请求 matrix.BuriedPoint.onInterstitialAdRequest
+
+    ```ts
+    onInterstitialAdRequest(sceneName: string, result: boolean)
+    ```
+
+* 插屏广告展示 matrix.BuriedPoint.onInterstitialAdShow
+
+    ```ts
+    onInterstitialAdShow(sceneName: string): void
     ```
 
 * 某个自定义的事件触发 matrix.BuriedPoint.onEventTrigger(`evnetName`事件名、`par1`事件参数1、`par2`事件参数2，……)：
