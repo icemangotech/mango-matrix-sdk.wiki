@@ -1,4 +1,4 @@
-## mango-matrix接入文档 v1.2.0
+## mango-matrix接入文档 v1.2.1
 
 ### 1. 初始化
 
@@ -352,13 +352,13 @@
     onAdVideoClose(scene: string, isEnd: boolean): void;
     ```
 
-* 插屏广告请求 matrix.BuriedPoint.onInterstitialAdRequest
+* 插屏广告请求 matrix.BuriedPoint.onAdInterstitialRequest
 
     ```ts
     onInterstitialAdRequest(sceneName: string, result: boolean)
     ```
 
-* 插屏广告展示 matrix.BuriedPoint.onInterstitialAdShow
+* 插屏广告展示 matrix.BuriedPoint.onAdInterstitialShow
 
     ```ts
     onInterstitialAdShow(sceneName: string): void
