@@ -355,13 +355,13 @@
 * 插屏广告请求 matrix.BuriedPoint.onAdInterstitialRequest
 
     ```ts
-    onInterstitialAdRequest(sceneName: string, result: boolean)
+    onAdInterstitialRequest(sceneName: string, result: boolean)
     ```
 
 * 插屏广告展示 matrix.BuriedPoint.onAdInterstitialShow
 
     ```ts
-    onInterstitialAdShow(sceneName: string): void
+    onAdInterstitialShow(sceneName: string): void
     ```
 
 * 某个自定义的事件触发 matrix.BuriedPoint.onEventTrigger(`evnetName`事件名、`par1`事件参数1、`par2`事件参数2，……)：
