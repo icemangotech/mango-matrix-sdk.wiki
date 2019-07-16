@@ -136,6 +136,8 @@
     ```
 
 * 用户授权 matrix.onAuth:
+    <details>
+    <summary>(返回值格式与matrix.login相同)</summary>
 
     ``` ts
     function onAuth<T, G>(info: WMP_INFO): Promise<{
@@ -158,6 +160,7 @@
         ip_info: USER_IP_INFO_TYPE;
     }>;
     ```
+    </details>
 
 * 获取UserInfo matrix.getUserInfo:
 
