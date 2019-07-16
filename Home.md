@@ -32,39 +32,6 @@
     }
     ```
 
-    用户分享数据：
-    ``` ts
-    type USER_GAME_DATA_SHARE_TYPE = {
-        time_count: number,                 // 成功分享次数（在微信封分享之后，该项已无意义）
-        time_count_today: number,           // 今日成功分享次数（在微信封分享之后，该项已无意义）
-        invite_count: number,               // 已邀请好友数
-        invite_count_today: number,         // 今日已邀请好友数
-    }
-    ```
-
-    用户排行榜数据：
-    ``` ts
-    type USER_GAME_DATA_RANK_TYPE = {
-        week_ranking: string,               // "1（该项为字符串，可能存在非数字字符）"
-        week_score: string,                 // 本周最高分
-        ranking: string,                    // 总排名 (如："未上榜")
-        max_score: string,                  // 历史最高分
-        week_friends_ranking: string,       // 本周好友榜排名，若游戏未开启好友榜功能则为null
-        friends_ranking: string,            // 好友榜总排名，若游戏未开启好友榜功能则为null
-    }
-    ```
-
-    用户游戏数据：
-    ``` ts
-    type USER_GAME_DATA_TYPE<T> = {
-        id: string,                         // 与user_data中的id相同
-        share: USER_GAME_DATA_SHARE_TYPE,
-        rank: USER_GAME_DATA_RANK_TYPE,
-        extra: T,
-    }
-    ```
-    其中 `extra` 为开发者自定义的游戏数据，用来存储开发者定义的用户在游戏中的数据，相当于存档功能，该存档只有用户自己可见。
-
     跳转小游戏数据：
     ``` ts
     type NAVIGATE_BOX_ITEM_TYPE = {
@@ -79,8 +46,10 @@
         envVersion: string;
     };
     ```
-
-    用户ip相关数据：（基于ip的定位信息）
+  
+    <details>
+    <summary>用户ip相关数据：（基于ip的定位信息）</summary>
+    
     ``` ts
     type USER_IP_INFO_TYPE = {
         ip: string;
@@ -94,6 +63,49 @@
         latitude: number;
     };
     ```
+    </details>
+  
+    <details>
+    <summary>用户分享数据：</summary>
+    
+    ``` ts
+    type USER_GAME_DATA_SHARE_TYPE = {
+        time_count: number,                 // 成功分享次数（在微信封分享之后，该项已无意义）
+        time_count_today: number,           // 今日成功分享次数（在微信封分享之后，该项已无意义）
+        invite_count: number,               // 已邀请好友数
+        invite_count_today: number,         // 今日已邀请好友数
+    }
+    ```
+    </details>
+
+    <details>
+    <summary>用户排行榜数据：</summary>
+      
+    ``` ts
+    type USER_GAME_DATA_RANK_TYPE = {
+        week_ranking: string,               // "1（该项为字符串，可能存在非数字字符）"
+        week_score: string,                 // 本周最高分
+        ranking: string,                    // 总排名 (如："未上榜")
+        max_score: string,                  // 历史最高分
+        week_friends_ranking: string,       // 本周好友榜排名，若游戏未开启好友榜功能则为null
+        friends_ranking: string,            // 好友榜总排名，若游戏未开启好友榜功能则为null
+    }
+    ```
+    </details>
+
+    <details>
+    <summary>用户游戏数据：</summary>
+    
+    ``` ts
+    type USER_GAME_DATA_TYPE<T> = {
+        id: string,                         // 与user_data中的id相同
+        share: USER_GAME_DATA_SHARE_TYPE,
+        rank: USER_GAME_DATA_RANK_TYPE,
+        extra: T,
+    }
+    ```
+    其中 `extra` 为开发者自定义的游戏数据，用来存储开发者定义的用户在游戏中的数据，相当于存档功能，该存档只有用户自己可见。
+    </details>
 
 * 用户登录 matrix.login（需要在代码**可以运行**后立即调用，以保证对于用户流失点统计的准确性。本SDK大部分接口也是必须在login完成后才能使用）:
 
@@ -184,8 +196,9 @@
     }>;
     ```
 
-* 提交分数 extra.submitScore（用来维护排行榜功能）:
-
+    <details>
+    <summary>提交分数 extra.submitScore（用来维护排行榜功能）:</summary>
+      
     ``` ts
     function submitScore<T>(score: number): Promise<{
         user_game_data: USER_GAME_DATA_TYPE<T>;
@@ -193,8 +206,11 @@
         new_weekly_record: boolean;
     }>;
     ```
+    </details>
 
-* 提交extra extra.submitExtra（提交存档与分数）:
+    <details>
+    <summary>提交extra extra.submitExtra（提交存档与分数）:</summary>
+
     `extra`操作方式的具体文档：[传送门](https://github.com/fdreamsu/mongo-matrix-sdk-doc/wiki/%E9%94%AE%E5%80%BC%E5%AF%B9%E5%AD%98%E5%82%A8%E7%9B%B8%E5%85%B3%E5%AE%9A%E4%B9%89)
 
     ``` ts
@@ -204,8 +220,10 @@
         new_weekly_record: boolean;
     }>;
     ```
+    </details>
 
-* 获取世界排行周榜 matrix.getWoldWeekRank:
+    <details>
+    <summary>获取世界排行周榜 matrix.getWoldWeekRank:</summary>
 
     ``` ts
     function getWoldWeekRank(): Promise<{
@@ -219,8 +237,10 @@
         }>;
     }>;
     ```
+    </details>
 
-* 获取世界排行总榜 matrix.getWoldAllRank:
+    <details>
+    <summary>获取世界排行总榜 matrix.getWoldAllRank:</summary>
 
     ``` ts
     function getWoldAllRank(): Promise<{
@@ -234,8 +254,12 @@
         }>;
     }>;
     ```
+    </details>
 
-* 获取所有邀请的用户 matrix.getAllShareUsers(每个邀请用户的`config`项，相当于一个只有当前用户可见的，绑定在被邀请用户对象上的存档，可以用来维护类似于“每个邀请用户可以领xx钻石类似的功能”):
+    <details>
+    <summary>获取所有邀请的用户 matrix.getAllShareUsers:</summary>
+
+    每个邀请用户的`config`项，相当于一个只有当前用户可见的，绑定在被邀请用户对象上的存档，可以用来维护类似于“每个邀请用户可以领xx钻石类似的功能”
     ``` ts
     function getAllShareUsers<T>(): Promise<{
         invite_count: number;
@@ -248,8 +272,11 @@
         today_login: null;
     }>;
     ```
+    </details>
 
-* 获取某个邀请用户的信息 matrix.getShareUserInfo:
+    <details>
+    <summary>获取某个邀请用户的信息 matrix.getShareUserInfo:</summary>
+
     ``` ts
     function getShareUserInfo<T>(userId: number): Promise<{
         id: number;
@@ -257,13 +284,17 @@
         config: T;
     }>;
     ```
+    </details>
 
-* 更新某个邀请用户的config matrix.updateShareUserInfo:
+    <details>
+    <summary>更新某个邀请用户的config matrix.updateShareUserInfo:</summary>
+
     ``` ts
     function updateShareUserInfo<T>(userId: number, config: T): Promise<{
         config: T;
     }>;
     ```
+    </details>
 
 ### 3. 分享相关
 
