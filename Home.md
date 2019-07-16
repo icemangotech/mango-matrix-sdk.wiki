@@ -32,7 +32,10 @@
     }
     ```
 
-    跳转小游戏数据：
+    <details>
+    <summary>跳转单元：</summary>
+
+    
     ``` ts
     type NAVIGATE_BOX_ITEM_TYPE = {
         id: string;
@@ -46,6 +49,7 @@
         envVersion: string;
     };
     ```
+    </details>
   
     <details>
     <summary>用户ip相关数据：（基于ip的定位信息）</summary>
