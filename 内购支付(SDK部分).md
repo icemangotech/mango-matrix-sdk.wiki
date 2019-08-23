@@ -1,6 +1,6 @@
 # Matrix.Purchase
 
-`2.0.0`
+`^2.0.0-rc2`
 
 支付模块相关方法通过 `Matrix.Purchase` 调用
 
@@ -127,7 +127,7 @@ function settleOrder(param: {
 }): Promise<{
   /** 为true表示更改标记成功，为false表示该订单已为“已处理”状态 */
   success: boolean;
-  user_game_data?: USER_GAME_DATA_TYPE<T>;
+  user_game_data?: UserGameData<T>;
 }>;
 ```
 
@@ -150,4 +150,10 @@ function fetchUnsettledOrder(
     }>;
   };
 }>;
+```
+
+## 基于定位判断当前内购是否可用
+
+``` typescript
+function isPurchaseAvailable(): boolean
 ```
