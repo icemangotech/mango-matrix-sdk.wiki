@@ -56,7 +56,7 @@ function onPreOrder(
 ): Promise<PreOrderParams>;
 ```
 
-`PreOrderParams` 类型定义
+`PreOrderParams` 类型定义（若支付方式为拉起客服或跳转到收银台小程序，SDK会自动拉起这些操作）
 
 ```typescript
 type PreOrderParams = { id: any; price: number; cp_id?: string } & (
