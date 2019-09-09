@@ -45,13 +45,13 @@ interface Goods {
  * 预下单，该接口会自动调起微信小程序支付，返回支付结果
  * @param key 为与后台事先约定的支付项目，如vip、gold(金币)等
  * @param par 为与后台事先约定的订单参数，若无par则缺省
- * @param cpId 开发者指定的订单号，可以缺省
+ * @param cp_id 开发者指定的订单号，可以缺省
  * @param channel 支付通道id，该项暂时缺省
  */
 function onPreOrder(
   key: string,
   par?: string,
-  cpId?: string,
+  cp_id?: string,
   channel?: any
 ): Promise<PreOrderParams>;
 ```
@@ -95,7 +95,7 @@ type PreOrderParams = { id: any; price: number; cp_id?: string } & (
 ```typescript
 /**
  * @param param.id 订单 ID，与 cp_id 二选一
- * @param param.cp_id cpID，与 id 二选一
+ * @param param.cp_id cp_id，与 id 二选一
  */
 function queryOrderStatus(param: {
   id?: any;
@@ -115,7 +115,7 @@ function queryOrderStatus(param: {
 /**
  * 把某个订单标记为“已处理”
  * @param param.id 订单 ID，与 cp_id 二选一
- * @param param.cp_id cpID，与 id 二选一
+ * @param param.cp_id cp_id，与 id 二选一
  * @param param.extra 同 Matrix.submitExtra
  * @param param.return_user_game_data 为 0 时返回值不含 `user_game_data` ，减轻服务器压力
  */
